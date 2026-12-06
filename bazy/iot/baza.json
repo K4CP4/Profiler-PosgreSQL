@@ -1,0 +1,41 @@
+{
+  "id": "iot",
+  "title": "Telemetria IoT (czujniki)",
+  "description": "Urządzenia i czujniki wysyłające pomiary: bardzo wąska tabela pomiarów (5 kolumn, liczby zmiennoprzecinkowe i znaczniki czasu) o dużej liczbie wierszy oraz typy specjalne (jsonb, inet, macaddr, tablice). Przewaga zapisów i zapytań po oknie czasowym.",
+  "sizes": {
+    "devices": "200*scale",
+    "sensors": "600*scale",
+    "sites": "20*scale",
+    "readings": "40000*scale",
+    "alerts": "2000*scale",
+    "regions": 10,
+    "models": 12,
+    "sensor_types": 8
+  },
+  "operations": {
+    "last_readings": {"query": "last_readings", "args": [{"kind": "int", "min": 1, "max": "sensors"}]},
+    "device_alerts": {"query": "device_alerts", "args": [{"kind": "int", "min": 1, "max": "devices"}]},
+    "region_type_stats": {"query": "region_type_stats", "args": [{"kind": "date", "from": "2024-01-01", "days": 23}]},
+    "daily_site_average": {"query": "daily_site_average", "args": [{"kind": "int", "min": 1, "max": "sites"}]},
+    "alerts_per_vendor": {"query": "alerts_per_vendor", "args": [{"kind": "int", "min": 1, "max": 4}]},
+    "add_readings": {
+      "write": true,
+      "vars": {"sensors": {"kind": "int", "min": 1, "max": "sensors", "count": [1, 5], "sorted": true}},
+      "steps": [
+        {
+          "foreach": "sensors",
+          "as": "sensor",
+          "steps": [
+            {"query": "insert_reading", "args": [{"kind": "seq"}, "$sensor", {"kind": "float", "min": -20, "max": 80}]},
+            {"query": "touch_device", "args": ["$sensor"]}
+          ]
+        }
+      ]
+    }
+  },
+  "scenarios": {
+    "join_read": {"last_readings": 60, "device_alerts": 40},
+    "write_tx": {"add_readings": 100},
+    "analytical": {"region_type_stats": 34, "daily_site_average": 33, "alerts_per_vendor": 33}
+  }
+}

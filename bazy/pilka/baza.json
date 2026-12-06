@@ -1,0 +1,43 @@
+{
+  "id": "pilka",
+  "title": "Piłka nożna (Transfermarkt)",
+  "description": "Mała replika części serwisu Transfermarkt: kluby, zawodnicy, transfery, wartości rynkowe, mecze i występy. Bardzo szerokie tabele (do 22 kolumn) z datami, wartościami logicznymi i polami opcjonalnymi; dużo słowników wydzielanych dopiero w 3NF.",
+  "sizes": {
+    "players": "5000*scale",
+    "clubs": "100*scale",
+    "agents": "50*scale",
+    "transfers": "10000*scale",
+    "matches": "10000*scale",
+    "referees": 200,
+    "competitions": 20,
+    "countries": 20
+  },
+  "operations": {
+    "club_squad": {"query": "club_squad", "args": [{"kind": "int", "min": 1, "max": "clubs"}]},
+    "transfer_history": {"query": "transfer_history", "args": [{"kind": "int", "min": 1, "max": "players"}]},
+    "spend_by_competition": {"query": "spend_by_competition", "args": [{"kind": "int", "min": 2015, "max": 2024}]},
+    "top_scorers": {"query": "top_scorers", "args": [{"kind": "int", "min": 1, "max": "competitions"}, {"kind": "int", "min": 2015, "max": 2024}]},
+    "value_by_country": {"query": "value_by_country", "args": [{"kind": "choice", "values": ["Goalkeeper", "Defender", "Midfield", "Attack"]}]},
+    "new_transfer": {
+      "write": true,
+      "vars": {
+        "transfer_id": {"kind": "seq"},
+        "player": {"kind": "int", "min": 1, "max": "players"},
+        "to_club": {"kind": "int", "min": 1, "max": "clubs"},
+        "day": {"kind": "date", "from": "2025-01-01", "days": 365},
+        "fee": {"kind": "int", "min": 0, "max": 100000000},
+        "value": {"kind": "int", "min": 100000, "max": 150000000}
+      },
+      "steps": [
+        {"query": "insert_transfer", "args": ["$transfer_id", "$player", "$to_club", "$day", "$fee"]},
+        {"query": "update_player_club", "args": ["$player", "$to_club"]},
+        {"query": "insert_market_value", "args": ["$player", "$day", "$value"]}
+      ]
+    }
+  },
+  "scenarios": {
+    "join_read": {"club_squad": 50, "transfer_history": 50},
+    "write_tx": {"new_transfer": 100},
+    "analytical": {"spend_by_competition": 34, "top_scorers": 33, "value_by_country": 33}
+  }
+}

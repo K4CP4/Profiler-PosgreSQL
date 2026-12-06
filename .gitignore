@@ -1,0 +1,20 @@
+# Budowanie
+build/
+build-*/
+cmake-build-*/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Dane lokalne i hasła
+.env
+
+# Wszystko, co generuje aplikacja (surowe dane, tabele, raporty, wykresy)
+wyniki/
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db

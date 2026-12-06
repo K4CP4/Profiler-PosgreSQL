@@ -1,0 +1,111 @@
+{
+  "id": "d88cea807f9782449a76e675046b7b3e0d452cb2707f1d8498c5ec3580d8d98a",
+  "name": "/profiler-db",
+  "os_type": "linux",
+  "read": "2026-11-29T16:14:24.780729033Z",
+  "cpu_stats": {
+    "cpu_usage": {
+      "total_usage": 72727846000,
+      "usage_in_kernelmode": 14012117000,
+      "usage_in_usermode": 58715729000
+    },
+    "system_cpu_usage": 44280340000000,
+    "online_cpus": 12,
+    "throttling_data": {
+      "periods": 1287,
+      "throttled_periods": 497,
+      "throttled_time": 115441604000
+    }
+  },
+  "memory_stats": {
+    "usage": 448184320,
+    "stats": {
+      "active_anon": 75526144,
+      "active_file": 458752,
+      "anon": 5672960,
+      "anon_thp": 0,
+      "file": 426541056,
+      "file_dirty": 401408,
+      "file_mapped": 34447360,
+      "file_writeback": 0,
+      "inactive_anon": 19140608,
+      "inactive_file": 337092608,
+      "kernel_stack": 147456,
+      "pgactivate": 18860,
+      "pgdeactivate": 0,
+      "pgfault": 1862043,
+      "pglazyfree": 0,
+      "pglazyfreed": 0,
+      "pgmajfault": 1,
+      "pgrefill": 0,
+      "pgscan": 0,
+      "pgsteal": 0,
+      "shmem": 88989696,
+      "slab": 12354368,
+      "slab_reclaimable": 11511696,
+      "slab_unreclaimable": 842672,
+      "sock": 0,
+      "thp_collapse_alloc": 0,
+      "thp_fault_alloc": 0,
+      "unevictable": 0,
+      "workingset_activate": 0,
+      "workingset_nodereclaim": 0,
+      "workingset_refault": 0
+    },
+    "limit": 1073741824
+  },
+  "networks": {
+    "eth0": {
+      "rx_bytes": 126220484,
+      "rx_packets": 254559,
+      "rx_errors": 0,
+      "rx_dropped": 0,
+      "tx_bytes": 103914531,
+      "tx_packets": 253325,
+      "tx_errors": 0,
+      "tx_dropped": 0
+    }
+  },
+  "pids_stats": {
+    "current": 9,
+    "limit": 18446744073709551615
+  },
+  "blkio_stats": {
+    "io_service_bytes_recursive": [
+      {
+        "major": 8,
+        "minor": 48,
+        "op": "read",
+        "value": 770048
+      },
+      {
+        "major": 8,
+        "minor": 48,
+        "op": "write",
+        "value": 729989120
+      }
+    ],
+    "io_serviced_recursive": null,
+    "io_queue_recursive": null,
+    "io_service_time_recursive": null,
+    "io_wait_time_recursive": null,
+    "io_merged_recursive": null,
+    "io_time_recursive": null,
+    "sectors_recursive": null
+  },
+  "num_procs": 0,
+  "storage_stats": {},
+  "preread": "0001-01-01T00:00:00Z",
+  "precpu_stats": {
+    "cpu_usage": {
+      "total_usage": 0,
+      "usage_in_kernelmode": 0,
+      "usage_in_usermode": 0
+    },
+    "throttling_data": {
+      "periods": 0,
+      "throttled_periods": 0,
+      "throttled_time": 0
+    }
+  }
+}

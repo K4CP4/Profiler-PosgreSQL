@@ -1,0 +1,40 @@
+name: projekt
+
+services:
+  db:
+    image: postgres:18
+    container_name: profiler-db
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    command:
+      - postgres
+      - -c
+      - max_connections=${PG_MAX_CONNECTIONS:-200}
+      - -c
+      - shared_buffers=${PG_SHARED_BUFFERS:-256MB}
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+    # Limity zasobów są parametrami eksperymentu (można je też zmieniać w locie przez Docker API).
+    cpus: ${CPU_LIMIT:-1.0}
+    mem_limit: ${MEMORY_LIMIT:-1g}
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
